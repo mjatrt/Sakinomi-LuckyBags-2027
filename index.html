@@ -659,7 +659,7 @@
         // このフォーム用のLIFF ID。
         // ※予約フォームとは別のページなので、LINE Developers でこのページのURLを
         //   エンドポイントにしたLIFFアプリを新しく作り、そのIDに書き換えてください。
-        const LIFF_ID = '2009191867-Ddh6Vpf8';
+        const LIFF_ID = '2009191867-F7i1f1NR';
 
         // 販売期間：2027年1月7日 0:00 〜 2027年2月1日 0:00（1月末まで）
         const SALE_START = new Date(2027, 0, 7, 0, 0, 0);
@@ -853,7 +853,17 @@
                 `<div class="summary-total"><span>合計金額</span><span>${incomplete ? '—' : yen(total)}</span></div>`;
         }
 
+        // ===== テスト送信 =====
+        // お客様名にこの文字を入力すると、販売開始前（1月7日より前）でも送信できる。
+        // 本番環境での動作確認用。確認が終わったら TEST_NAME を '' にすれば無効になります。
+        const TEST_NAME = 'テスト送信だよ';
+
+        function isTestName() {
+            return TEST_NAME !== '' && document.getElementById('name').value.trim() === TEST_NAME;
+        }
+
         // ===== 販売期間のチェック =====
+        // お客様名が変わるたびに呼び直される（テスト送信の切り替えのため）
         function applySalePeriod() {
             const now = new Date();
             const notice = document.getElementById('notice');
@@ -866,12 +876,26 @@
                 return;
             }
 
-            if (now < SALE_START && !PREVIEW) {
+            const beforeStart = now < SALE_START && !PREVIEW;
+
+            if (beforeStart && !isTestName()) {
                 notice.innerHTML = '販売は1月7日からです。<br>当日になりましたら、こちらからお申し込みいただけます。';
                 notice.classList.add('show');
                 submit.disabled = true;
                 submit.textContent = '1月7日から受付開始';
                 return;
+            }
+
+            // ここから下は送信できる状態（販売期間中、またはテスト送信）
+            if (beforeStart) {
+                notice.innerHTML = 'テスト送信モードです。<br>販売開始前ですが送信できます。';
+                notice.classList.add('show');
+            } else {
+                notice.classList.remove('show');
+            }
+            if (!isSubmitting) {
+                submit.disabled = false;
+                submit.textContent = '福袋を申し込む';
             }
 
             // 販売期間中：残り日数を表示
@@ -967,7 +991,6 @@
 
             renderBags();
             refresh();
-            applySalePeriod();
 
             // 予約フォームで入力したお名前・電話番号があれば引き継ぐ
             ['name', 'phone'].forEach(id => {
@@ -978,8 +1001,12 @@
                 } catch (e) { /* 保存領域が使えない環境では何もしない */ }
                 el.addEventListener('input', () => {
                     try { localStorage.setItem(id, el.value); } catch (e) { }
+                    if (id === 'name') applySalePeriod();
                 });
             });
+
+            // 保存済みのお名前を復元した後で、販売期間（とテスト送信）を判定する
+            applySalePeriod();
         });
     </script>
 </body>
