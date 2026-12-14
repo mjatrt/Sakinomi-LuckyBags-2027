@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027年 新春 美肌福袋</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===== 新春カラー（紅・金・生成り） ===== */
+        :root {
+            --red: #c3202b;
+            --red-deep: #9c1420;
+            --red-dark: #7a0d17;
+            --gold: #c9a24a;
+            --gold-light: #f0dc9c;
+            --gold-pale: #fbf3d6;
+            --paper: #fffaf0;
+            --paper-dark: #f3e9d2;
+            --ink: #3b2416;
+            --ink-mid: #6b5444;
+            --mincho: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'Noto Serif JP', serif;
+            --gothic: 'Hiragino Kaku Gothic ProN', 'Helvetica Neue', 'Meiryo', sans-serif;
+            --foil: linear-gradient(135deg, #b8892f 0%, #f3e2a4 28%, #d4ad55 52%, #f7ebb8 74%, #b8892f 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* 背景：紅地に麻の葉文様 */
+        body {
+            margin: 0;
+            padding: 0 0 36px;
+            min-height: 100vh;
+            font-family: var(--gothic);
+            color: var(--ink);
+            background-color: var(--red);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='69.28' viewBox='0 0 40 69.28'%3E%3Cpath d='M0 0H40M0 34.64H40M0 69.28H40M0 0L40 69.28M40 0L0 69.28M20 11.55L0 0M20 11.55L40 0M20 11.55V34.64M20 57.74L0 69.28M20 57.74L40 69.28M20 57.74V34.64M0 0V23.09L20 34.64M40 0V23.09L20 34.64M0 69.28V46.19L20 34.64M40 69.28V46.19L20 34.64' fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E");
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 0 12px;
+        }
+
+        /* ===== ヘッダー ===== */
+        .hero {
+            padding: 30px 8px 26px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero-catch {
+            display: inline-block;
+            font-family: var(--mincho);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: var(--gold-light);
+            transform: rotate(-4deg);
+        }
+
+        .hero-year {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 14px;
+            font-family: var(--mincho);
+            font-size: 17px;
+            font-weight: 500;
+            letter-spacing: 0.32em;
+            text-indent: 0.32em;
+        }
+
+        .hero-year::before,
+        .hero-year::after {
+            content: '';
+            flex: 0 0 34px;
+            height: 1px;
+            background: var(--gold-light);
+        }
+
+        .hero h1 {
+            margin: 8px 0 0;
+            font-family: var(--mincho);
+            font-size: clamp(42px, 13.5vw, 62px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: 0.1em;
+            text-indent: 0.1em;
+            text-shadow: 0 3px 0 var(--red-dark), 0 6px 18px rgba(0, 0, 0, 0.28);
+        }
+
+        .hero-sub {
+            margin-top: 10px;
+            font-family: var(--mincho);
+            font-size: 13px;
+            letter-spacing: 0.4em;
+            text-indent: 0.4em;
+            color: var(--gold-light);
+        }
+
+        /* 金箔の札（販売期間） */
+        .plaque {
+            margin: 22px auto 0;
+            max-width: 340px;
+            padding: 3px;
+            border-radius: 6px;
+            background: var(--foil);
+            box-shadow: 0 6px 18px rgba(60, 0, 0, 0.35);
+        }
+
+        .plaque-inner {
+            padding: 14px 12px 13px;
+            border: 1px solid rgba(122, 13, 23, 0.35);
+            border-radius: 4px;
+            color: var(--red-dark);
+            font-family: var(--mincho);
+            line-height: 1.8;
+        }
+
+        .plaque-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            text-indent: 0.3em;
+        }
+
+        .plaque-period {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+        .plaque-days {
+            display: inline-block;
+            margin-top: 2px;
+            padding: 1px 14px;
+            border-radius: 999px;
+            background-color: var(--red-deep);
+            color: #fff;
+            font-family: var(--gothic);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+        }
+
+        .plaque-days:empty {
+            display: none;
+        }
+
+        .plaque-note {
+            margin-top: 6px;
+            padding-top: 7px;
+            border-top: 1px solid rgba(122, 13, 23, 0.3);
+            font-family: var(--gothic);
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.8;
+        }
+
+        /* 販売開始前・終了後のお知らせ */
+        .notice {
+            display: none;
+            margin: 0 0 14px;
+            padding: 16px 14px;
+            border: 2px solid var(--gold-light);
+            border-radius: 10px;
+            background-color: var(--red-dark);
+            color: #fff;
+            font-family: var(--mincho);
+            font-size: 15px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.9;
+        }
+
+        .notice.show {
+            display: block;
+        }
+
+        /* ===== 本体（和紙風の台紙） ===== */
+        .sheet {
+            position: relative;
+            padding: 8px 18px 26px;
+            border-radius: 14px;
+            background-color: var(--paper);
+            box-shadow: 0 10px 30px rgba(60, 0, 0, 0.35);
+        }
+
+        /* 台紙の内側に金の細枠 */
+        .sheet::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0 16px;
+            font-family: var(--mincho);
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: var(--red-deep);
+            text-align: center;
+        }
+
+        .label::before,
+        .label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold));
+        }
+
+        .label::after {
+            background: linear-gradient(90deg, var(--gold), transparent);
+        }
+
+        .required {
+            margin-left: 6px;
+            padding: 2px 7px;
+            border-radius: 3px;
+            background-color: var(--red);
+            color: #fff;
+            font-family: var(--gothic);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            vertical-align: 3px;
+        }
+
+        .info-text {
+            margin: -6px 0 14px;
+            font-size: 13px;
+            color: var(--ink-mid);
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        textarea {
+            position: relative;
+            width: 100%;
+            padding: 13px 12px;
+            border: 1px solid #d9c9a6;
+            border-radius: 8px;
+            background-color: #fff;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 16px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--red);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(195, 32, 43, 0.14);
+        }
+
+        /* ===== 福袋カード ===== */
+        .bags {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .bag {
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 1.5px solid #e2d3ae;
+            border-radius: 12px;
+            background-color: #fff;
+            box-shadow: 0 3px 10px rgba(90, 40, 10, 0.08);
+            color: var(--ink);
+            font-family: inherit;
+            text-align: left;
+            cursor: pointer;
+            overflow: hidden;
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+        }
+
+        .bag:active {
+            transform: scale(0.99);
+        }
+
+        .bag:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        .bag-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 50px 10px 14px;
+        }
+
+        .bag-icon {
+            flex: 0 0 54px;
+            width: 54px;
+            height: 54px;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
+        }
+
+        .bag-title {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .bag-limit {
+            display: inline-block;
+            padding: 1px 9px;
+            border-radius: 999px;
+            background-color: var(--red);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        .bag-name {
+            display: block;
+            margin-top: 5px;
+            font-family: var(--mincho);
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.45;
+            color: var(--ink);
+        }
+
+        .bag-detail {
+            display: block;
+            padding: 0 14px 12px;
+            font-size: 12.5px;
+            color: var(--ink-mid);
+            line-height: 1.75;
+        }
+
+        /* 価格は金箔の帯に */
+        .bag-price {
+            display: block;
+            padding: 9px 14px 10px;
+            background: var(--foil);
+            color: var(--red-dark);
+            text-align: right;
+            line-height: 1.5;
+        }
+
+        .bag-price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: flex-end;
+            gap: 6px;
+        }
+
+        .bag-price .count {
+            margin-right: auto;
+            font-family: var(--mincho);
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .bag-price s {
+            font-size: 12px;
+            color: rgba(59, 36, 22, 0.75);
+        }
+
+        .bag-price .arrow {
+            font-size: 11px;
+        }
+
+        .bag-price strong {
+            font-family: var(--mincho);
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+        }
+
+        .bag-price .small strong {
+            font-size: 19px;
+        }
+
+        .bag-price .yen {
+            font-family: var(--mincho);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* 選択マーク（判子風） */
+        .bag-check {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 30px;
+            height: 30px;
+            border: 1.5px solid #cdbb93;
+            border-radius: 50%;
+            background-color: #fff;
+            color: transparent;
+            font-family: var(--mincho);
+            font-size: 15px;
+            font-weight: 800;
+            line-height: 27px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .bag[aria-pressed="true"] {
+            border-color: var(--red);
+            box-shadow: 0 0 0 2px var(--red), 0 8px 20px rgba(156, 20, 32, 0.22);
+        }
+
+        .bag[aria-pressed="true"] .bag-check {
+            border-color: var(--red);
+            background-color: var(--red);
+            color: #fff;
+            transform: rotate(-8deg) scale(1.08);
+        }
+
+        /* Dの回数選択 */
+        .course {
+            display: none;
+            margin-top: -6px;
+            padding: 14px 12px;
+            border: 1.5px solid var(--red);
+            border-radius: 10px;
+            background-color: var(--gold-pale);
+        }
+
+        .course.show {
+            display: block;
+        }
+
+        .course-title {
+            margin-bottom: 10px;
+            font-family: var(--mincho);
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--red-deep);
+            text-align: center;
+        }
+
+        .course-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .course-buttons button {
+            flex: 1;
+            padding: 10px 2px;
+            border: 1.5px solid var(--gold);
+            border-radius: 8px;
+            background-color: #fff;
+            color: var(--ink);
+            font-family: var(--mincho);
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1.5;
+            cursor: pointer;
+        }
+
+        .course-buttons button span {
+            display: block;
+            font-family: var(--gothic);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .course-buttons button[aria-pressed="true"] {
+            border-color: var(--red);
+            background-color: var(--red);
+            color: #fff;
+        }
+
+        /* ===== お申し込み内容 ===== */
+        .summary {
+            padding: 14px 16px;
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            background-color: var(--gold-pale);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .summary-empty {
+            color: var(--ink-mid);
+            text-align: center;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 7px 0;
+            border-bottom: 1px dashed #d9c58c;
+        }
+
+        .summary-row span:last-child {
+            flex-shrink: 0;
+            font-weight: 700;
+        }
+
+        .summary-total {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            padding-top: 10px;
+            font-family: var(--mincho);
+            font-weight: 800;
+            color: var(--red-deep);
+        }
+
+        .summary-total span:last-child {
+            font-size: 22px;
+        }
+
+        .submit-button {
+            display: block;
+            width: 100%;
+            margin-top: 24px;
+            padding: 17px 12px;
+            border: 2px solid var(--gold-light);
+            border-radius: 10px;
+            background: linear-gradient(180deg, #d42a36 0%, var(--red-deep) 100%);
+            color: #fff;
+            font-family: var(--mincho);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            text-indent: 0.2em;
+            cursor: pointer;
+            box-shadow: 0 0 0 2px var(--red-deep), 0 8px 18px rgba(122, 13, 23, 0.35);
+        }
+
+        .submit-button:disabled {
+            border-color: #e5ddcc;
+            background: #b3a595;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .foot-note {
+            margin-top: 14px;
+            font-size: 12px;
+            color: var(--ink-mid);
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .footer {
+            margin-top: 22px;
+            font-family: var(--mincho);
+            font-size: 14px;
+            letter-spacing: 0.4em;
+            text-indent: 0.4em;
+            color: var(--gold-light);
+            text-align: center;
+        }
+
+        @media (max-width: 360px) {
+            .sheet {
+                padding: 6px 14px 22px;
+            }
+
+            .bag-top {
+                gap: 10px;
+                padding-left: 12px;
+            }
+
+            .bag-icon {
+                flex-basis: 46px;
+                width: 46px;
+                height: 46px;
+            }
+
+            .bag-name {
+                font-size: 15.5px;
+            }
+
+            .bag-price strong {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <header class="hero">
+            <div class="hero-catch">めぇ〜いっぱい綺麗になる</div>
+            <div class="hero-year">2027年 新春</div>
+            <h1>美肌福袋</h1>
+            <div class="hero-sub">お申し込みフォーム</div>
+
+            <div class="plaque">
+                <div class="plaque-inner">
+                    <div class="plaque-label">販売期間</div>
+                    <div class="plaque-period">1月7日 〜 1月末まで</div>
+                    <span id="countdown" class="plaque-days"></span>
+                    <div class="plaque-note">
+                        おひとり様2セットまで／無くなり次第終了<br>
+                        有効期限：各コース 2027年12月末まで
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div id="notice" class="notice"></div>
+
+        <main class="sheet" id="form-area">
+            <div class="label">お客様名<span class="required">必須</span></div>
+            <input type="text" id="name" placeholder="お名前を入力してください" autocomplete="name">
+
+            <div class="label">電話番号<span class="required">必須</span></div>
+            <input type="tel" id="phone" placeholder="電話番号を入力してください" autocomplete="tel">
+
+            <div class="label" id="bags-label">ご希望の福袋<span class="required">必須</span></div>
+            <div class="info-text">ご希望の福袋を押してお選びください（2セットまで）</div>
+            <div class="bags" id="bags"></div>
+
+            <div class="label">メッセージ</div>
+            <div class="info-text">ご質問等お気軽にご記入ください<br>同じ福袋を2セットご希望の場合も、こちらにご記入ください</div>
+            <textarea id="message" rows="4" placeholder="メッセージを入力してください"></textarea>
+
+            <div class="label">お申し込み内容</div>
+            <div class="summary" id="summary"></div>
+
+            <button type="button" class="submit-button" id="submit" onclick="submitForm()">福袋を申し込む</button>
+            <div class="foot-note">送信すると、お申し込み内容がトークに送られます。</div>
+        </main>
+
+        <div class="footer">咲き乃美</div>
+    </div>
+
+    <script src="https://static.line-scdn.net/liff/edge/2.1/sdk.js"></script>
+    <script>
+        // ===== 設定 =====
+        // このフォーム用のLIFF ID。
+        // ※予約フォームとは別のページなので、LINE Developers でこのページのURLを
+        //   エンドポイントにしたLIFFアプリを新しく作り、そのIDに書き換えてください。
+        const LIFF_ID = '2009191867-F7i1f1NR';
+
+        // 販売期間：2027年1月7日 0:00 〜 2027年2月1日 0:00（1月末まで）
+        const SALE_START = new Date(2027, 0, 7, 0, 0, 0);
+        const SALE_END = new Date(2027, 1, 1, 0, 0, 0);
+
+        // 販売開始前に動作を確認したい時は、URLの末尾に ?preview=1 を付けて開く
+        const PREVIEW = new URLSearchParams(location.search).get('preview') === '1';
+
+        // 福袋の内容（文言・金額を変える時はここだけ直せば、表示と送信内容の両方に反映されます）
+        // color は福袋アイコンの色
+        const BAGS = [
+            {
+                id: 'A',
+                color: '#e8762c',
+                name: 'シンプルにお得なセット',
+                limit: '限定15名様',
+                detail: 'オフ美容3点セット（クレンジング・洗顔・化粧水）＋エステ60分コース2回',
+                regular: 46400,
+                price: 36000
+            },
+            {
+                id: 'B',
+                color: '#2e9e4f',
+                name: '受け比べて綺麗になるエステ',
+                limit: '限定20名様',
+                detail: 'ZERO60分・グラス60分・美肌造顔90分・リラックスコース60分・潤い美肌95分',
+                regular: 80000,
+                price: 49800
+            },
+            {
+                id: 'C',
+                color: '#a8182a',
+                name: 'レチノール好きにはたまらないやつ',
+                limit: '限定10名様',
+                detail: '純粋レチノールピール3回＋アフターサロンケア グラス60分3回＋オフ美容3点セット',
+                regular: 120900,
+                price: 94500
+            },
+            {
+                id: 'D',
+                color: '#ee8ea0',
+                name: '水素の泡と水素オイルでピカピカエステ',
+                limit: '福袋限定コース・限定20名様',
+                detail: '水素70分コース（水素の足湯10分付き）',
+                courses: [
+                    { label: '3回', regular: 39000, price: 30000 },
+                    { label: '5回', regular: 65000, price: 45000 },
+                    { label: '10回', regular: 130000, price: 80000 }
+                ]
+            },
+            {
+                id: 'E',
+                color: '#1f7a45',
+                name: 'めっちゃEプラン',
+                limit: '限定5名様',
+                detail: '美肌造顔エステ90分×20回＋肌育セット（6品）',
+                regular: 577000,
+                price: 300000
+            }
+        ];
+
+        const MAX_SETS = 2;
+
+        // 選択状態：{ A: true, D: true } / Dの回数は courseIndex に保持
+        const selected = {};
+        const courseIndex = {};
+
+        const yen = n => '¥' + n.toLocaleString();
+
+        // 福袋（巾着）のアイコン
+        function bagIcon(bag) {
+            return `<svg class="bag-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M15 4c2.2 2.4 5.6 2.4 9 0 3.4 2.4 6.8 2.4 9 0l-4 10H19z" fill="${bag.color}"/>
+                <path d="M19.5 13h9C37 18 42 25.5 42 33c0 7.5-6.5 11.5-18 11.5S6 40.500 6 33c0-7.500 5-15 13.500-20z" fill="${bag.color}"/>
+                <rect x="17" y="11.5" width="14" height="3.600" rx="1.800" fill="#f0dc9c"/>
+                <path d="M31 13.300c3 .5 5 2.500 5.500 5.500M17 13.300c-3 .5-5 2.500-5.500 5.500" fill="none" stroke="#f0dc9c" stroke-width="1.600" stroke-linecap="round"/>
+                <text x="24" y="37" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#fff">${bag.id}</text>
+            </svg>`;
+        }
+
+        function priceRow(regular, price, countLabel) {
+            return `<span class="bag-price-row${countLabel ? ' small' : ''}">
+                ${countLabel ? `<span class="count">${countLabel}</span>` : ''}
+                <s>${yen(regular)}</s><span class="arrow">▶</span>
+                <strong>${price.toLocaleString()}</strong><span class="yen">円</span>
+            </span>`;
+        }
+
+        // ===== 福袋カードの描画 =====
+        function renderBags() {
+            const wrap = document.getElementById('bags');
+            wrap.innerHTML = BAGS.map(bag => {
+                const priceHtml = bag.courses
+                    ? bag.courses.map(c => priceRow(c.regular, c.price, c.label)).join('')
+                    : priceRow(bag.regular, bag.price);
+
+                const courseHtml = bag.courses ? `
+                    <div class="course" id="course-${bag.id}">
+                        <div class="course-title">福袋${bag.id}の回数をお選びください</div>
+                        <div class="course-buttons">
+                            ${bag.courses.map((c, i) => `
+                                <button type="button" aria-pressed="false" onclick="selectCourse('${bag.id}', ${i})">
+                                    ${c.label}<span>${yen(c.price)}</span>
+                                </button>`).join('')}
+                        </div>
+                    </div>` : '';
+
+                return `
+                    <button type="button" class="bag" id="bag-${bag.id}" aria-pressed="false" onclick="toggleBag('${bag.id}')">
+                        <span class="bag-check" aria-hidden="true">福</span>
+                        <span class="bag-top">
+                            ${bagIcon(bag)}
+                            <span class="bag-title">
+                                <span class="bag-limit">${bag.limit}</span>
+                                <span class="bag-name">${bag.name}</span>
+                            </span>
+                        </span>
+                        <span class="bag-detail">${bag.detail}</span>
+                        <span class="bag-price">${priceHtml}</span>
+                    </button>${courseHtml}`;
+            }).join('');
+        }
+
+        function selectedBags() {
+            return BAGS.filter(bag => selected[bag.id]);
+        }
+
+        function toggleBag(id) {
+            if (selected[id]) {
+                delete selected[id];
+                delete courseIndex[id];
+            } else {
+                if (selectedBags().length >= MAX_SETS) {
+                    alert('福袋はおひとり様' + MAX_SETS + 'セットまでとなります。');
+                    return;
+                }
+                selected[id] = true;
+            }
+            refresh();
+        }
+
+        function selectCourse(id, index) {
+            courseIndex[id] = index;
+            refresh();
+        }
+
+        // 選択中の福袋の「表示名」と「金額」（回数未選択のDは金額なし）
+        function describe(bag) {
+            if (bag.courses) {
+                const c = bag.courses[courseIndex[bag.id]];
+                return c
+                    ? { text: `福袋${bag.id}（${bag.name}）${c.label}`, price: c.price }
+                    : { text: `福袋${bag.id}（${bag.name}）`, price: null };
+            }
+            return { text: `福袋${bag.id}（${bag.name}）`, price: bag.price };
+        }
+
+        function refresh() {
+            BAGS.forEach(bag => {
+                const on = !!selected[bag.id];
+                document.getElementById('bag-' + bag.id).setAttribute('aria-pressed', on ? 'true' : 'false');
+                if (bag.courses) {
+                    const box = document.getElementById('course-' + bag.id);
+                    box.classList.toggle('show', on);
+                    box.querySelectorAll('button').forEach((btn, i) => {
+                        btn.setAttribute('aria-pressed', courseIndex[bag.id] === i ? 'true' : 'false');
+                    });
+                }
+            });
+
+            const summary = document.getElementById('summary');
+            const bags = selectedBags();
+            if (bags.length === 0) {
+                summary.innerHTML = '<div class="summary-empty">福袋が未選択です</div>';
+                return;
+            }
+
+            let total = 0;
+            let incomplete = false;
+            const rows = bags.map(bag => {
+                const d = describe(bag);
+                if (d.price === null) {
+                    incomplete = true;
+                } else {
+                    total += d.price;
+                }
+                return `<div class="summary-row"><span>${d.text}</span><span>${d.price === null ? '回数が未選択です' : yen(d.price)}</span></div>`;
+            }).join('');
+
+            summary.innerHTML = rows +
+                `<div class="summary-total"><span>合計金額</span><span>${incomplete ? '—' : yen(total)}</span></div>`;
+        }
+
+        // ===== 販売期間のチェック =====
+        function applySalePeriod() {
+            const now = new Date();
+            const notice = document.getElementById('notice');
+            const submit = document.getElementById('submit');
+
+            if (now >= SALE_END) {
+                notice.innerHTML = '2027年 美肌福袋の販売は終了いたしました。<br>たくさんのお申し込みありがとうございました。';
+                notice.classList.add('show');
+                document.getElementById('form-area').style.display = 'none';
+                return;
+            }
+
+            if (now < SALE_START && !PREVIEW) {
+                notice.innerHTML = '販売は1月7日からです。<br>当日になりましたら、こちらからお申し込みいただけます。';
+                notice.classList.add('show');
+                submit.disabled = true;
+                submit.textContent = '1月7日から受付開始';
+                return;
+            }
+
+            // 販売期間中：残り日数を表示
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const days = Math.round((SALE_END - today) / 86400000);
+            const el = document.getElementById('countdown');
+            if (now >= SALE_START) {
+                el.textContent = days > 1 ? '終了まであと' + days + '日' : '本日が最終日です';
+            }
+        }
+
+        // ===== 送信 =====
+        let isSubmitting = false;
+
+        function focusField(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (typeof el.focus === 'function') el.focus({ preventScroll: true });
+        }
+
+        function submitForm() {
+            if (isSubmitting) return;
+
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const bags = selectedBags();
+
+            if (!name) {
+                alert('お名前を入力してください。');
+                focusField('name');
+                return;
+            }
+            if (!phone) {
+                alert('電話番号を入力してください。');
+                focusField('phone');
+                return;
+            }
+            if (bags.length === 0) {
+                alert('ご希望の福袋をお選びください。');
+                focusField('bags-label');
+                return;
+            }
+            const noCourse = bags.find(bag => bag.courses && courseIndex[bag.id] === undefined);
+            if (noCourse) {
+                alert('福袋' + noCourse.id + 'の回数をお選びください。');
+                focusField('course-' + noCourse.id);
+                return;
+            }
+
+            let total = 0;
+            const lines = bags.map(bag => {
+                const d = describe(bag);
+                total += d.price;
+                return '・' + d.text + ' ' + yen(d.price);
+            });
+
+            const text = '【福袋お申し込み】\n' +
+                'お名前：' + name + '\n' +
+                '電話番号：' + phone + '\n' +
+                'ご希望の福袋：\n' + lines.join('\n') + '\n' +
+                '合計金額：' + yen(total) + '\n' +
+                'メッセージ：' + message;
+
+            isSubmitting = true;
+            const submit = document.getElementById('submit');
+            const originalText = submit.textContent;
+            submit.disabled = true;
+            submit.textContent = '送信中...';
+
+            liff.sendMessages([{ type: 'text', text: text }]).then(() => {
+                alert('福袋のお申し込みを送信しました。ありがとうございます。');
+                liff.closeWindow();
+                isSubmitting = false;
+            }).catch(err => {
+                console.error('メッセージの送信に失敗しました', err);
+                alert('メッセージの送信に失敗しました。もう一度お試しください。');
+                isSubmitting = false;
+                submit.disabled = false;
+                submit.textContent = originalText;
+            });
+        }
+
+        // ===== 初期化 =====
+        document.addEventListener('DOMContentLoaded', function () {
+            liff.init({ liffId: LIFF_ID }).then(() => {
+                console.log('LIFF初期化成功');
+            }).catch(err => {
+                console.log('LIFF初期化失敗', err);
+            });
+
+            renderBags();
+            refresh();
+            applySalePeriod();
+
+            // 予約フォームで入力したお名前・電話番号があれば引き継ぐ
+            ['name', 'phone'].forEach(id => {
+                const el = document.getElementById(id);
+                try {
+                    const saved = localStorage.getItem(id);
+                    if (saved) el.value = saved;
+                } catch (e) { /* 保存領域が使えない環境では何もしない */ }
+                el.addEventListener('input', () => {
+                    try { localStorage.setItem(id, el.value); } catch (e) { }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
